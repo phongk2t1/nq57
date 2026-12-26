@@ -20,7 +20,8 @@
     header img { display: block; width: 104px; height: 104px; margin: 0 auto 12px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(255, 255, 255, .9), 0 8px 24px rgba(0, 0, 0, .3); }
     .org { font-weight: 700; font-size: clamp(15px, 4.2vw, 20px); line-height: 1.35; color: var(--gold); text-wrap: balance; }
     .org::after { content: ""; display: block; width: 56px; height: 2px; margin: 12px auto; background: var(--gold); border-radius: 2px; }
-    h1 { font-size: clamp(19px, 5.2vw, 30px); line-height: 1.35; text-transform: uppercase; text-wrap: balance; max-width: 22em; margin: 0 auto; }
+    h1 { font-size: clamp(19px, 5.2vw, 30px); line-height: 1.35; text-transform: uppercase; text-wrap: balance; }
+    h1 span { display: block; text-wrap: balance; }
 
     main { max-width: 1080px; margin: -52px auto 0; padding: 0 12px calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 16px; }
     .box { background: #fff; border-radius: 18px; box-shadow: var(--shadow); padding: 20px 16px; min-width: 0; }
@@ -94,7 +95,7 @@
   <header>
     <img src="logo.png" width="104" height="104" alt="Logo Mặt trận Tổ quốc Việt Nam">
     <p class="org">UỶ BAN MTTQ VIỆT NAM TỈNH QUẢNG TRỊ</p>
-    <h1>Báo cáo kết quả tham gia học “Nền tảng Bình dân học vụ số quốc gia”</h1>
+    <h1>Báo cáo kết quả tham gia học <span>“Nền tảng Bình dân học vụ số quốc gia”</span></h1>
   </header>
   <main>
     <form class="box" id="f" novalidate>
