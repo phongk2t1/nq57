@@ -83,7 +83,7 @@
   <main>
     <form class="box" id="f" novalidate>
       <label><span>Số Căn cước công dân</span>
-        <input type="text" id="cccd" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Nhập đủ 12 chữ số"></label>
+        <input type="text" id="cccd" inputmode="numeric" autocomplete="off" placeholder="Nhập đủ 12 chữ số"></label>
       <div id="more" hidden>
         <label><span>Đơn vị cơ sở</span><select id="unit"></select></label>
         <label><span>Họ và tên</span><input type="text" id="name" maxlength="80" autocomplete="off"></label>
@@ -109,11 +109,11 @@
   <script>
     const KPI_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbx6w_kWvL_OX6PvXxnJq44-K6qxmo6WstFpUpCyvvJDAovlHzZVtM05b6GGP7u2YqDm/exec' }; // máy chủ Apps Script dùng chung với phần mềm KPI
     const $ = id => document.getElementById(id);
-    const CHUC = 'Chúc mừng Anh/Chị đã hoàn thành khoá học!';
+    const chuc = d => 'Chúc mừng Anh/Chị ' + (d.name ? d.name + ' ' : '') + 'đã hoàn thành khoá học!';
     const DONE = {
-      marked: () => CHUC,
-      added: () => CHUC,
-      already: d => CHUC + ' (Đã ghi nhận' + (d.time ? ' lúc ' + d.time : '') + '.)'
+      marked: chuc,
+      added: chuc,
+      already: d => chuc(d) + ' (Đã ghi nhận' + (d.time ? ' lúc ' + d.time : '') + '.)'
     };
     function say(text, cls) { $('msg').textContent = text; $('msg').className = cls || ''; }
     function more(show) { $('more').hidden = !show; if (!show) { $('unit').value = ''; $('name').value = ''; } }
@@ -150,11 +150,12 @@
       $('unit').value = keep;
     }
 
-    $('cccd').oninput = () => { more(false); say(''); };
+    // Không dùng maxlength: ô sẽ lặng lẽ cắt số dán thừa thành một số 12 chữ số khác.
+    $('cccd').oninput = () => { $('cccd').value = $('cccd').value.replace(/\D/g, ''); more(false); say(''); };
     $('f').onsubmit = async e => {
       e.preventDefault();
       const cccd = $('cccd').value.trim(), data = { cccd };
-      if (!/^\d{12}$/.test(cccd)) { say('Số Căn cước công dân phải gồm đúng 12 chữ số.', 'bad'); return $('cccd').focus(); }
+      if (!/^\d{12}$/.test(cccd)) { say(`Số Căn cước công dân phải gồm đúng 12 chữ số (đang có ${cccd.length} số).`, 'bad'); return $('cccd').focus(); }
       if (!$('more').hidden) {
         data.unit = $('unit').value; data.name = $('name').value.trim();
         if (!data.unit) { say('Vui lòng chọn đơn vị cơ sở.', 'bad'); return $('unit').focus(); }
