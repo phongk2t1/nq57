@@ -113,7 +113,7 @@
     const DONE = {
       marked: chuc,
       added: chuc,
-      already: d => chuc(d) + ' (Đã ghi nhận' + (d.time ? ' lúc ' + d.time : '') + '.)'
+      already: d => 'Anh/Chị ' + (d.name ? d.name + ' ' : '') + 'đã báo cáo ' + (d.time ? 'vào ngày ' + d.time.replace(' ', ' lúc ') : 'trước đó') + '.'
     };
     function say(text, cls) { $('msg').textContent = text; $('msg').className = cls || ''; }
     function more(show) { $('more').hidden = !show; if (!show) { $('unit').value = ''; $('name').value = ''; } }
