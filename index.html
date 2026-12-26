@@ -61,7 +61,23 @@
     td:last-child { font-weight: 700; color: var(--done); }
     tfoot td { font-size: 17px; font-weight: 700; background: var(--tint); border: 0; border-top: 2px solid var(--red); }
 
+    footer { color: #fff; background: var(--red-d); text-align: center; padding: 28px 16px calc(28px + env(safe-area-inset-bottom)); }
+    .acts { display: grid; gap: 12px; max-width: 560px; margin: 0 auto 24px; }
+    .act { display: grid; place-items: center; width: 100%; min-height: 56px; padding: 8px 16px; border: 2px solid var(--gold); border-radius: 14px; box-shadow: none;
+      font-size: 18px; font-weight: 700; line-height: 1.3; text-decoration: none; color: #fff; background: transparent; }
+    .act.main { color: var(--red-d); background: var(--gold); }
+    .act:hover { background: rgba(255, 255, 255, .12); } .act.main:hover { background: #ffe07d; }
+    footer h2 { color: var(--gold); margin-bottom: 6px; }
+    footer p a { display: inline-block; padding: 10px 8px; color: #fff; font-size: 18px; font-weight: 700; }
+    footer a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    dialog { width: min(960px, calc(100vw - 24px)); max-width: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #1c1213; color: #fff; }
+    dialog::backdrop { background: rgba(20, 5, 6, .75); }
+    dialog div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; }
+    dialog button { width: auto; min-height: 44px; padding: 0 18px; font-size: 16px; box-shadow: none; }
+    dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
     @media (min-width: 820px) {
+      .acts { grid-template-columns: 1fr 1fr; max-width: 720px; }
       header { padding-top: 32px; padding-bottom: 92px; }
       header img { width: 128px; height: 128px; }
       main { margin-top: -60px; gap: 24px; padding-inline: 24px; }
@@ -106,6 +122,20 @@
       </section>
     </div>
   </main>
+  <footer>
+    <div class="acts">
+      <a class="act main" href="https://cbcc.binhdanhocvuso.gov.vn/" target="_blank" rel="noopener">Bấm vào đây để học</a>
+      <button type="button" class="act" id="openVideo">Xem video hướng dẫn</button>
+    </div>
+    <h2>Thông tin liên hệ</h2>
+    <p><b>Đ/c Nguyễn Phong</b>, Chuyên viên Văn phòng</p>
+    <p>Cơ quan Ủy ban MTTQ Việt Nam tỉnh Quảng Trị</p>
+    <p><a href="tel:0905609111">ĐT: 0905 609 111</a> <a href="https://zalo.me/0905609111" target="_blank" rel="noopener">Zalo: 0905 609 111</a></p>
+  </footer>
+  <dialog id="video" aria-labelledby="videoTitle">
+    <div><h2 id="videoTitle">Video hướng dẫn</h2><button type="button" id="closeVideo">Đóng</button></div>
+    <iframe title="Video hướng dẫn" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </dialog>
   <script>
     const KPI_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbx6w_kWvL_OX6PvXxnJq44-K6qxmo6WstFpUpCyvvJDAovlHzZVtM05b6GGP7u2YqDm/exec' }; // máy chủ Apps Script dùng chung với phần mềm KPI
     const $ = id => document.getElementById(id);
@@ -172,6 +202,12 @@
       $('go').disabled = $('cccd').disabled = false;
       if (!$('more').hidden) $('unit').focus();
     };
+    const video = $('video'), frame = video.querySelector('iframe');
+    $('openVideo').onclick = () => { frame.src = 'https://www.youtube-nocookie.com/embed/02_ruKTSgvk?autoplay=1&rel=0'; video.showModal(); };
+    $('closeVideo').onclick = () => video.close();
+    video.onclick = e => { if (e.target === video) video.close(); }; // bấm ra ngoài khung
+    video.onclose = () => frame.removeAttribute('src'); // dừng tiếng khi đóng
+
     call({}).catch(x => { $('legend').textContent = x.message; });
   </script>
 </body>
